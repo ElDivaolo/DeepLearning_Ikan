@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demo pembelajaran Deep Learning untuk prediksi kebutuhan pakan ikan cupang.">
+  <title>BettaSense — Deep Learning Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">B<span>✦</span></span>
+      <span>BETTA<span class="brand-light">SENSE</span><small>DEEP LEARNING LAB</small></span>
+    </a>
+    <nav><a class="active" href="#dashboard">Dashboard</a><a href="#network">Neural Network</a><a href="#learning">Proses Training</a></nav>
+    <div class="top-tag"><span class="pulse"></span> MODEL DEMO</div>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ARTIFICIAL INTELLIGENCE PROJECT</div>
+        <h1>Kenali kebutuhan<br>pakan <em>ikan cupang.</em></h1>
+        <p>Eksperimen Deep Learning sederhana untuk mempelajari bagaimana Neural Network mengenali pola dan menghasilkan prediksi dari data kondisi ikan.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#predict">Mulai prediksi <span>↗</span></a><a class="text-link" href="#network">Pelajari arsitektur <span>↓</span></a></div>
+        <div class="hero-stats"><div><strong>3</strong><span>FITUR INPUT</span></div><i></i><div><strong>8</strong><span>HIDDEN NEURON</span></div><i></i><div><strong>1</strong><span>OUTPUT</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        <div class="fish-card">
+          <div class="fish-label"><span>SPECIES / 001</span><span class="live-dot">● LIVE DEMO</span></div>
+          <div class="fish-visual">
+            <svg viewBox="0 0 520 330" role="img" aria-label="Ilustrasi ikan cupang berwarna biru dan merah">
+              <defs>
+                <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72e6e0"/><stop offset=".45" stop-color="#2589c8"/><stop offset="1" stop-color="#273f9d"/></linearGradient>
+                <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7b91"/><stop offset=".55" stop-color="#b13c9b"/><stop offset="1" stop-color="#393d9d"/></linearGradient>
+                <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8e9b"/><stop offset=".5" stop-color="#b14cbd"/><stop offset="1" stop-color="#3d62cf"/></linearGradient>
+                <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+              </defs>
+              <ellipse cx="262" cy="273" rx="155" ry="15" fill="#0b1938" opacity=".35" filter="url(#shadow)"/>
+              <path d="M350 157 C414 67 473 48 500 55 C481 102 481 142 510 173 C478 213 441 248 377 219 C403 263 397 296 374 310 C341 276 320 239 318 208Z" fill="url(#tail)" opacity=".94"/>
+              <path d="M342 139 C381 65 406 32 446 22 C438 74 429 115 389 158Z" fill="url(#fin)" opacity=".9"/>
+              <path d="M337 206 C383 245 408 280 401 314 C358 300 325 263 307 224Z" fill="url(#fin)" opacity=".9"/>
+              <path d="M184 133 C225 83 294 78 357 126 C379 145 381 190 354 215 C301 257 219 236 179 195Z" fill="url(#body)"/>
+              <path d="M183 151 C143 120 105 115 70 132 C102 148 125 178 173 189Z" fill="#4ccbd1"/>
+              <path d="M204 125 C243 75 298 53 333 69 C304 91 280 119 265 145Z" fill="url(#fin)"/>
+              <path d="M207 218 C254 257 302 270 337 249 C301 235 273 213 253 193Z" fill="url(#fin)"/>
+              <path d="M228 139 C263 110 311 113 344 148 C315 138 284 140 256 163Z" fill="#b5fbef" opacity=".35"/>
+              <circle cx="173" cy="154" r="8" fill="#102347"/><circle cx="175" cy="151" r="2.5" fill="white"/>
+              <path d="M146 180 Q157 188 169 183" fill="none" stroke="#173b70" stroke-width="3" stroke-linecap="round"/>
+              <g stroke="#e5a5e8" stroke-width="2" opacity=".55" fill="none"><path d="M370 157 Q431 95 487 67"/><path d="M377 180 Q449 166 499 173"/><path d="M366 207 Q420 235 475 230"/><path d="M231 126 Q275 89 324 78"/></g>
+            </svg>
+          </div>
+          <div class="fish-caption"><div><strong>Betta splendens</strong><span>SIAMese fighting fish</span></div><div class="fish-water">WATER<br><b>27°C</b></div></div>
+        </div>
+        <div class="floating-chip chip-top"><span class="chip-icon">⌁</span><div><b>Neural Network</b><small>Learning patterns</small></div></div>
+        <div class="floating-chip chip-bottom"><span class="chip-icon">◎</span><div><b>Adam Optimizer</b><small>Weight adjustment</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="predict">
+      <div class="section-heading"><div><div class="eyebrow">01 / PREDICTION STUDIO</div><h2>Uji kondisi ikan</h2></div><p>Masukkan data untuk melihat bagaimana model terlatih membuat prediksi.</p></div>
+      <div class="prediction-grid">
+        <div class="panel input-panel">
+          <div class="panel-title"><div><span class="step-number">A</span><h3>Data input</h3></div><span class="panel-note">3 PARAMETERS</span></div>
+          <div class="field">
+            <div class="field-top"><label for="hours">Waktu sejak makan terakhir</label><strong><span id="hoursValue">8</span><small> jam</small></strong></div>
+            <input id="hours" type="range" min="0" max="24" step="1" value="8">
+            <div class="range-labels"><span>0 jam</span><span>24 jam</span></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="temperature">Suhu air</label><strong><span id="temperatureValue">27</span><small> °C</small></strong></div>
+            <input id="temperature" type="range" min="20" max="34" step="0.5" value="27">
+            <div class="range-labels"><span>20 °C</span><span>34 °C</span></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="pellets">Jumlah pakan terakhir</label><strong><span id="pelletsValue">3</span><small> pelet</small></strong></div>
+            <input id="pellets" type="range" min="0" max="8" step="1" value="3">
+            <div class="range-labels"><span>0 pelet</span><span>8 pelet</span></div>
+          </div>
+          <div class="input-foot"><span class="info-icon">i</span> Data dinormalisasi sebelum diproses oleh Neural Network.</div>
+          <button class="button button-primary full-button" id="predictBtn">Jalankan prediksi <span>→</span></button>
+        </div>
+        <div class="panel result-panel">
+          <div class="result-top"><div><span class="panel-note">MODEL OUTPUT</span><h3>Hasil prediksi</h3></div><span class="model-status"><span class="pulse"></span> MODEL AKTIF</span></div>
+          <div class="result-main">
+            <div class="result-orb" id="resultOrb"><div><span id="probability">--</span><small>PROBABILITAS</small></div></div>
+            <div class="result-copy"><span class="result-kicker" id="resultKicker">MENUNGGU INPUT</span><h2 id="resultTitle">Siap dianalisis</h2><p id="resultDescription">Atur parameter di sebelah kiri, lalu jalankan prediksi.</p></div>
+          </div>
+          <div class="confidence"><div class="confidence-label"><span>Skor keluaran Sigmoid</span><b id="scoreLabel">Belum ada hasil</b></div><div class="progress-track"><div id="confidenceBar"></div></div></div>
+          <div class="result-warning"><span>⚠</span><p><b>Catatan edukasi:</b> Ini adalah demonstrasi model dengan dataset sintetis, bukan alat medis/veteriner. Hasil tidak boleh menjadi satu-satunya dasar pemberian pakan. Ikuti panduan perawatan ikan cupang dan hindari pemberian pakan berlebihan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="network">
+      <div class="section-heading"><div><div class="eyebrow">02 / MODEL ARCHITECTURE</div><h2>Di balik Neural Network</h2></div><p>Jaringan saraf tiruan mempelajari hubungan antara fitur input dan label target melalui bobot serta bias.</p></div>
+      <div class="panel network-panel">
+        <div class="network-head"><div><h3>Arsitektur 3 — 8 — 1</h3><span>Fully connected feed-forward network</span></div><div class="legend"><span><i class="legend-input"></i>Input</span><span><i class="legend-hidden"></i>Hidden</span><span><i class="legend-output"></i>Output</span></div></div>
+        <div class="network-wrap"><canvas id="networkCanvas" aria-label="Visualisasi jaringan saraf dengan tiga input, delapan neuron tersembunyi, dan satu output"></canvas></div>
+        <div class="network-keys"><div><b>INPUT LAYER</b><span>3 neuron · data kondisi ikan</span></div><div><b>HIDDEN LAYER</b><span>8 neuron · ReLU</span></div><div><b>OUTPUT LAYER</b><span>1 neuron · Sigmoid</span></div></div>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card"><span class="concept-icon">01</span><h3>Neuron</h3><p>Unit pemroses yang menerima nilai, mengalikannya dengan bobot, menambahkan bias, lalu menerapkan fungsi aktivasi.</p></article>
+        <article class="concept-card"><span class="concept-icon">02</span><h3>Weight & Bias</h3><p>Weight menentukan kuatnya pengaruh suatu input. Bias membantu menggeser hasil perhitungan neuron.</p></article>
+        <article class="concept-card"><span class="concept-icon">03</span><h3>Layer</h3><p>Input layer menerima fitur, hidden layer mempelajari pola, dan output layer menghasilkan probabilitas prediksi.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="learning">
+      <div class="section-heading"><div><div class="eyebrow">03 / LEARNING PROCESS</div><h2>Bagaimana model belajar?</h2></div><p>Training mengulang proses prediksi, pengukuran kesalahan, perhitungan gradien, dan pembaruan bobot.</p></div>
+      <div class="learning-grid">
+        <article class="panel process-card">
+          <div class="process-heading"><span class="step-number">01</span><div><h3>Forward Propagation</h3><span>Perambatan maju</span></div></div>
+          <p>Data bergerak dari input ke output. Setiap neuron menghitung jumlah berbobot lalu menjalankan fungsi aktivasi.</p>
+          <div class="formula">z = (x₁w₁ + x₂w₂ + ... ) + b</div>
+          <div class="formula formula-accent">a = ReLU(z) atau Sigmoid(z)</div>
+          <ul><li>Masukkan data yang sudah dinormalisasi.</li><li>Hitung nilai pada hidden layer.</li><li>Hasilkan probabilitas pada output.</li></ul>
+        </article>
+        <article class="panel process-card">
+          <div class="process-heading"><span class="step-number">02</span><div><h3>Backpropagation</h3><span>Perambatan balik</span></div></div>
+          <p>Prediksi dibandingkan dengan label sebenarnya. Gradien loss dihitung untuk mengetahui arah perubahan setiap bobot.</p>
+          <div class="formula">Loss = −[y log(p) + (1−y) log(1−p)]</div>
+          <div class="formula formula-accent">∂Loss / ∂Weight</div>
+          <ul><li>Hitung nilai loss (kesalahan).</li><li>Hitung gradien dari output ke layer sebelumnya.</li><li>Kirim gradien untuk proses optimisasi.</li></ul>
+        </article>
+        <article class="panel process-card">
+          <div class="process-heading"><span class="step-number">03</span><div><h3>Activation Function</h3><span>Fungsi aktivasi</span></div></div>
+          <p>Fungsi aktivasi membuat jaringan mampu mempelajari hubungan non-linear, bukan hanya kombinasi linear.</p>
+          <div class="activation-row"><div><b>ReLU</b><code>max(0, x)</code><small>Hidden layer</small></div><svg viewBox="0 0 100 55"><path d="M8 45 H93 M50 5 V48" stroke="currentColor" opacity=".25" fill="none"/><path d="M10 45 L50 45 L90 8" stroke="#54d9ca" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+          <div class="activation-row"><div><b>Sigmoid</b><code>1 / (1 + e⁻ˣ)</code><small>Output layer</small></div><svg viewBox="0 0 100 55"><path d="M8 45 H93 M50 5 V48" stroke="currentColor" opacity=".25" fill="none"/><path d="M10 43 C30 43 32 39 42 29 S55 13 68 10 S85 9 92 9" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+        </article>
+        <article class="panel process-card">
+          <div class="process-heading"><span class="step-number">04</span><div><h3>Adam Optimizer</h3><span>Penyesuaian bobot</span></div></div>
+          <p>Adam menggabungkan rata-rata gradien dan kuadrat gradien untuk memperbarui bobot dengan learning rate adaptif.</p>
+          <div class="formula">mₜ = β₁mₜ₋₁ + (1−β₁)gₜ</div>
+          <div class="formula formula-accent">w ← w − α · m̂ / (√v̂ + ε)</div>
+          <ul><li>Mengumpulkan gradien dari backpropagation.</li><li>Menyesuaikan besar langkah pembaruan.</li><li>Memperbarui weight dan bias agar loss menurun.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section training-section" id="training">
+      <div class="section-heading"><div><div class="eyebrow">04 / LIVE EXPERIMENT</div><h2>Latih model</h2></div><p>Model menggunakan dataset sintetis untuk demonstrasi proses belajar. Jalankan training untuk melihat perubahan loss dan akurasi.</p></div>
+      <div class="training-grid">
+        <div class="panel training-controls">
+          <div class="panel-title"><div><span class="step-number">B</span><h3>Pengaturan training</h3></div><span class="panel-note">ADAM</span></div>
+          <label class="setting-label" for="epochs">Jumlah epoch <b id="epochsValue">120</b></label>
+          <input id="epochs" type="range" min="20" max="300" step="20" value="120">
+          <div class="range-labels"><span>20</span><span>300</span></div>
+          <label class="setting-label" for="learningRate">Learning rate <b id="lrValue">0.010</b></label>
+          <input id="learningRate" type="range" min="0.001" max="0.03" step="0.001" value="0.01">
+          <div class="range-labels"><span>0.001</span><span>0.030</span></div>
+          <div class="training-actions"><button class="button button-primary full-button" id="trainBtn">▶ Mulai training</button><button class="button button-secondary full-button" id="resetBtn">Reset model</button></div>
+          <div class="training-status"><span class="pulse"></span><span id="trainingStatus">Model siap dilatih</span></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="chart-heading"><div><h3>Training performance</h3><span>Perubahan nilai selama proses training</span></div><div class="chart-legend"><span><i class="loss-dot"></i>Loss</span><span><i class="accuracy-dot"></i>Akurasi</span></div></div>
+          <canvas id="trainingChart" height="230"></canvas>
+          <div class="metric-row"><div><span>FINAL LOSS</span><b id="finalLoss">—</b></div><div><span>TRAIN ACCURACY</span><b id="finalAccuracy">—</b></div><div><span>EPOCH</span><b id="finalEpoch">0</b></div></div>
+        </div>
+      </div>
+      <div class="panel log-panel"><div class="log-heading"><h3>Training log</h3><span id="logCount">0 RECORDS</span></div><div id="trainingLog" class="log-content"><div class="log-empty">Belum ada proses training. Klik “Mulai training” untuk menjalankan eksperimen.</div></div></div>
+    </section>
+
+    <section class="section conclusion">
+      <div class="conclusion-mark">✦</div><div><div class="eyebrow">05 / TAKEAWAY</div><h2>Model belajar dari kesalahan.</h2><p>Deep Learning bekerja melalui hubungan antara Neural Network, Forward Propagation, fungsi aktivasi, Backpropagation, dan optimizer. Kelimanya membentuk siklus pembelajaran untuk menghasilkan prediksi yang semakin baik pada data latihan.</p></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">B<span>✦</span></span><span>BETTA<span class="brand-light">SENSE</span><small>DEEP LEARNING LAB</small></span></a><span>Educational demo · HTML / CSS / JavaScript</span><a href="#dashboard">Kembali ke atas ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
