@@ -64,7 +64,7 @@
     </section>
 
     <section class="section" id="predict">
-      <div class="section-heading"><div><div class="eyebrow">01 / PREDICTION STUDIO</div><h2>Uji kondisi ikan</h2></div><p>Masukkan data untuk melihat bagaimana model terlatih membuat prediksi.</p></div>
+      <div class="section-heading"><div><div class="eyebrow">01 / PREDICTION STUDIO</div><h2>Uji kondisi ikan</h2></div><p>Latih model terlebih dahulu, lalu masukkan data untuk melihat skor prediksi dari Neural Network.</p></div>
       <div class="prediction-grid">
         <div class="panel input-panel">
           <div class="panel-title"><div><span class="step-number">A</span><h3>Data input</h3></div><span class="panel-note">3 PARAMETERS</span></div>
@@ -83,16 +83,16 @@
             <input id="pellets" type="range" min="0" max="8" step="1" value="3">
             <div class="range-labels"><span>0 pelet</span><span>8 pelet</span></div>
           </div>
-          <div class="input-foot"><span class="info-icon">i</span> Data dinormalisasi sebelum diproses oleh Neural Network.</div>
+          <div class="input-foot"><span class="info-icon">i</span> Data dinormalisasi sebelum diproses. Latih model sebelum menafsirkan skor prediksi.</div>
           <button class="button button-primary full-button" id="predictBtn">Jalankan prediksi <span>→</span></button>
         </div>
         <div class="panel result-panel">
-          <div class="result-top"><div><span class="panel-note">MODEL OUTPUT</span><h3>Hasil prediksi</h3></div><span class="model-status"><span class="pulse"></span> MODEL AKTIF</span></div>
+          <div class="result-top"><div><span class="panel-note">MODEL OUTPUT / SIGMOID</span><h3>Hasil prediksi</h3></div><span class="model-status"><span class="pulse"></span> MODEL AKTIF</span></div>
           <div class="result-main">
-            <div class="result-orb" id="resultOrb"><div><span id="probability">--</span><small>PROBABILITAS</small></div></div>
+            <div class="result-orb" id="resultOrb"><div><span id="probability">--</span><small>SKOR SIGMOID</small></div></div>
             <div class="result-copy"><span class="result-kicker" id="resultKicker">MENUNGGU INPUT</span><h2 id="resultTitle">Siap dianalisis</h2><p id="resultDescription">Atur parameter di sebelah kiri, lalu jalankan prediksi.</p></div>
           </div>
-          <div class="confidence"><div class="confidence-label"><span>Skor keluaran Sigmoid</span><b id="scoreLabel">Belum ada hasil</b></div><div class="progress-track"><div id="confidenceBar"></div></div></div>
+          <div class="confidence"><div class="confidence-label"><span>Skor prediksi model (Sigmoid)</span><b id="scoreLabel">Belum ada hasil</b></div><div class="progress-track"><div id="confidenceBar"></div></div></div>
           <div class="result-warning"><span>⚠</span><p><b>Catatan edukasi:</b> Ini adalah demonstrasi model dengan dataset sintetis, bukan alat medis/veteriner. Hasil tidak boleh menjadi satu-satunya dasar pemberian pakan. Ikuti panduan perawatan ikan cupang dan hindari pemberian pakan berlebihan.</p></div>
         </div>
       </div>
